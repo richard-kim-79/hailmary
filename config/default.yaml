@@ -1,0 +1,45 @@
+# hailmary — MitoAge Clock Configuration
+
+data:
+  olink_panel_path: "data/olink_npx.csv"  # Real UKB Olink data (when available)
+  n_mito_proteins: 143
+  core_proteins: 25
+
+models:
+  age_clock:
+    method: "ElasticNetCV"
+    l1_ratio: 0.5
+    cv: 5
+    max_iter: 10000
+
+  subsystem_clocks:
+    enabled: true
+    subsystems:
+      - Complex_I
+      - OXPHOS
+      - Redox_Antioxidant
+      - TCA_FAO_Metabolism
+      - Mito_Quality_Control
+      - Apoptosis_Mitophagy
+      - FeS_Heme
+      - Mito_Gene_Expression
+
+drug_analysis:
+  drugs:
+    - name: "metformin"
+      target_genes: ["NDUFB7", "NDUFS6"]
+    - name: "GLP1_agonist"
+      target_genes: ["CLPP"]  # GDF15 proxy
+    - name: "ACE_inhibitor"
+      target_genes: ["CAT", "PRDX3"]
+    - name: "simvastatin"
+      target_genes: ["CAT", "PRDX5"]
+
+  age_strata:
+    - ["<55", 0, 55]
+    - ["55-65", 55, 65]
+    - [">65", 65, 120]
+
+evaluation:
+  metrics: ["R", "R²", "MAE", "RMSE", "C-index"]
+  significance_threshold: 0.05
