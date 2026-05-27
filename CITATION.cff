@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "hailmary — MitoAge Clock"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "Kim"
+    given-names: "MY"
+    email: "my@hailmary.dev"
+    orcid: ""
+repository-code: "https://github.com/richard-kim-79/hailmary"
+abstract: "Mitochondrial biological age clock from Olink plasma proteomics. ElasticNetCV age prediction from 143 MitoCarta 3.0 proteins with subsystem-specific clocks and drug intervention analysis."
+keywords:
+  - "biological age"
+  - "aging clock"
+  - "mitochondria"
+  - "proteomics"
+  - "Olink"
+  - "ElasticNet"
+license: MIT
+version: 0.1.0
+date-released: 2026-05-27

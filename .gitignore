@@ -39,3 +39,7 @@ demo_output/*.png
 
 # Logs
 *.log
+
+# Docker
+.docker/
+*.cid

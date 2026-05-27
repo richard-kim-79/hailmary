@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  hailmary:
+    build: .
+    container_name: hailmary
+    volumes:
+      - ./data:/app/data        # mount real Olink data here
+      - ./output:/app/demo_output
+    command: python3 demo_live.py

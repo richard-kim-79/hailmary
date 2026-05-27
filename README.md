@@ -1,4 +1,9 @@
-# hailmary — MitoAge Clock
+# hailmary — MitoAge Clock 🧬
+
+[![CI](https://github.com/richard-kim-79/hailmary/actions/workflows/ci.yml/badge.svg)](https://github.com/richard-kim-79/hailmary/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
 Mitochondrial biological age clock from plasma proteomics.
 
@@ -43,6 +48,15 @@ python -m hailmary run --n 5000 --plot
 
 # Run the live demo (no CLI bugs)
 cd hailmary && PYTHONPATH=. python3 demo_live.py
+```
+
+### 🐳 Docker
+
+```bash
+docker compose up
+# or
+docker build -t hailmary .
+docker run --rm -v $(pwd)/output:/app/demo_output hailmary
 ```
 
 ### Or use the Python API
